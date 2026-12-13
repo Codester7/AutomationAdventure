@@ -12,7 +12,7 @@ import org.testng.annotations.Test;
 import static io.restassured.RestAssured.*;
 
 
-public class GetTest {
+public class GetTest extends BaseTest {
 
     @Test(description = "Тест GET запроса")
     public void TestGet() {
@@ -22,8 +22,7 @@ public class GetTest {
 // Выполняю POST чтобы данные для GET были чистыми
         BookingIdResponse response =
                 given()
-                        .baseUri("https://restful-booker.herokuapp.com")
-                        .contentType("application/json")
+                        .spec(requestSpecification)
                         .body(request)
                         .log().all()
                         .when()
@@ -38,6 +37,7 @@ public class GetTest {
 // Выполняю GET
         BookingRequest bookingGetResult =
                 given()
+                        .spec(requestSpecification)
                         .contentType("application/json")
                         .log().all()
                         .when()
