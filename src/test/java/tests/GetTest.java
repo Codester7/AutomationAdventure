@@ -1,10 +1,7 @@
 package tests;
 
-import io.restassured.RestAssured;
-import models.booking.request.AuthRequest;
 import models.booking.request.BookingRequest;
 import models.booking.request.BookingDateRequest;
-import models.booking.response.AuthResponse;
 import models.booking.response.BookingIdResponse;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -24,7 +21,6 @@ public class GetTest extends BaseTest {
                 given()
                         .spec(requestSpecification)
                         .body(request)
-                        .log().all()
                         .when()
                         .post("/booking")
                         .then()
@@ -38,8 +34,6 @@ public class GetTest extends BaseTest {
         BookingRequest bookingGetResult =
                 given()
                         .spec(requestSpecification)
-                        .contentType("application/json")
-                        .log().all()
                         .when()
                         .get("/booking/" + bookingId)
                         .then()
