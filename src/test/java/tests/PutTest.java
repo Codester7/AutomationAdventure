@@ -5,6 +5,8 @@ import models.booking.request.BookingDateRequest;
 import models.booking.request.BookingRequest;
 import models.booking.response.AuthResponse;
 import models.booking.response.BookingIdResponse;
+import models.booking.response.BookingResponse;
+import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import static io.restassured.RestAssured.given;
@@ -55,7 +57,7 @@ public class PutTest {
         BookingDateRequest putDataRequest = new BookingDateRequest("2027-05-01", "2028-05-10");
         BookingRequest putRequest = new BookingRequest("Jessie", "Pinkman", 210, true, putDataRequest, "Only Lunch");
 
-        BookingIdResponse putResponse =
+        BookingResponse putResponse =
                 given()
                         .baseUri("https://restful-booker.herokuapp.com")
                         .cookie("token",token)
@@ -65,8 +67,18 @@ public class PutTest {
                         .when()
                         .put("/booking/" + bookingId)
                         .then()
-                        .statusCode(201)
-                        .extract().as(BookingIdResponse.class);
+                        .statusCode(200)
+                        .extract().as(BookingResponse.class);
+
+        //дописать проверку полей после PUT запроса
+        Assert.assertEquals(putRequest.getFirstname(),putResponse.getFirstname());
+        Assert.assertEquals(putRequest.getLastname(),putResponse.getLastname());
+        Assert.assertEquals(putRequest.getTotalprice(),putResponse.getTotalprice());
+        Assert.assertEquals(putRequest.getDepositpaid(),putResponse.getDepositpaid());
+        Assert.assertEquals(putRequest.getDepositpaid(),putResponse.getDepositpaid());
+        Assert.assertEquals(putRequest.getBookingdates().getCheckin(),putResponse.getBookingdates().getCheckin());
+        Assert.assertEquals(putRequest.getBookingdates().getCheckout(),putResponse.getBookingdates().getCheckout());
+        Assert.assertEquals(putRequest.getAdditionalneeds(),putResponse.getAdditionalneeds());
 
     }
 }
