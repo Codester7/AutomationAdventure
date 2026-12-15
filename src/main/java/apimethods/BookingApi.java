@@ -1,4 +1,4 @@
-package models.booking.apimethods;
+package apimethods;
 
 import io.restassured.specification.RequestSpecification;
 import models.booking.request.BookingRequest;
@@ -39,7 +39,7 @@ public class BookingApi {
 
     public BookingResponse updateBooking(BookingRequest body, String token, Integer bookingId) {
         return given()
-                .spec(spec)
+
                 .cookie("token", token)
                 .body(body)
                 .when()
@@ -49,5 +49,14 @@ public class BookingApi {
                 .extract().as(BookingResponse.class);
     }
 
+    public void deleteBooking(String token, Integer bookingId) {
+        given()
+                .spec(spec)
+                .cookie("token", token)
+                .when()
+                .delete("/booking/" + bookingId)
+                .then()
+                .statusCode(201);
 
+    }
 }

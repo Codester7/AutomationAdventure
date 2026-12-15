@@ -1,12 +1,11 @@
 package tests;
 
+import apimethods.BookingApi;
 import models.booking.request.BookingRequest;
 import models.booking.request.BookingDateRequest;
 import models.booking.response.BookingIdResponse;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import static io.restassured.RestAssured.*;
 
 
 public class GetTest extends BaseTest {
@@ -17,36 +16,21 @@ public class GetTest extends BaseTest {
         BookingRequest request = new BookingRequest("Walter", "White", 150, true, dateRequest, "Lunch and breakfast");
 
 // Выполняю POST чтобы данные для GET были чистыми
-        BookingIdResponse response =
-                given()
-                        .spec(requestSpecification)
-                        .body(request)
-                        .when()
-                        .post("/booking")
-                        .then()
-                        .statusCode(200)
-                        .extract().as(BookingIdResponse.class);
+        BookingIdResponse postResponse = bookingApi.createBooking(request);
 
-        int bookingId = response.getBookingid();
+        int bookingId = postResponse.getBookingid();
         System.out.println("Создана бронь с ID: " + bookingId);
 
 // Выполняю GET
-        BookingRequest bookingGetResult =
-                given()
-                        .spec(requestSpecification)
-                        .when()
-                        .get("/booking/" + bookingId)
-                        .then()
-                        .statusCode(200)
-                        .extract().as(BookingRequest.class);
+        BookingRequest get = bookingApi.getBooking(bookingId);
 
-        Assert.assertEquals(bookingGetResult.getFirstname(), request.getFirstname());
-        Assert.assertEquals(bookingGetResult.getLastname(), request.getLastname());
-        Assert.assertEquals(bookingGetResult.getTotalprice(), request.getTotalprice());
-        Assert.assertEquals(bookingGetResult.getDepositpaid(), request.getDepositpaid());
-        Assert.assertEquals(bookingGetResult.getBookingdates().getCheckin(), request.getBookingdates().getCheckin());
-        Assert.assertEquals(bookingGetResult.getBookingdates().getCheckout(), request.getBookingdates().getCheckout());
-        Assert.assertEquals(bookingGetResult.getAdditionalneeds(), request.getAdditionalneeds());
+        Assert.assertEquals(get.getFirstname(), request.getFirstname());
+        Assert.assertEquals(get.getLastname(), request.getLastname());
+        Assert.assertEquals(get.getTotalprice(), request.getTotalprice());
+        Assert.assertEquals(get.getDepositpaid(), request.getDepositpaid());
+        Assert.assertEquals(get.getBookingdates().getCheckin(), request.getBookingdates().getCheckin());
+        Assert.assertEquals(get.getBookingdates().getCheckout(), request.getBookingdates().getCheckout());
+        Assert.assertEquals(get.getAdditionalneeds(), request.getAdditionalneeds());
 
     }
 }

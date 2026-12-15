@@ -10,7 +10,8 @@ public class BookingRequest {
     private String additionalneeds;
 
 
-    BookingRequest(){}
+    BookingRequest() {
+    }
 
     public BookingRequest(String firstname, String lastname, Integer totalprice, Boolean depositpaid, BookingDateRequest bookingdates, String additionalneeds) {
         this.firstname = firstname;

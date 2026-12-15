@@ -5,7 +5,8 @@ public class BookingDateRequest {
     private String checkin;
     private String checkout;
 
-    BookingDateRequest(){}
+    BookingDateRequest() {
+    }
 
     public BookingDateRequest(String checkin, String checkout) {
         this.checkin = checkin;
