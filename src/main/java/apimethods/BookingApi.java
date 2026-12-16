@@ -39,7 +39,7 @@ public class BookingApi {
 
     public BookingResponse updateBooking(BookingRequest body, String token, Integer bookingId) {
         return given()
-
+                .spec(spec)
                 .cookie("token", token)
                 .body(body)
                 .when()
