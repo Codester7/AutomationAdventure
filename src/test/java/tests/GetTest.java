@@ -1,19 +1,19 @@
 package tests;
 
-import apimethods.BookingApi;
+
 import models.booking.request.BookingRequest;
-import models.booking.request.BookingDateRequest;
 import models.booking.response.BookingIdResponse;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import utils.BookingDataGenerator;
 
 
 public class GetTest extends BaseTest {
 
     @Test(description = "Тест GET запроса")
-    public void TestGet() {
-        BookingDateRequest dateRequest = new BookingDateRequest("2026-05-01", "2026-05-10");
-        BookingRequest request = new BookingRequest("Walter", "White", 150, true, dateRequest, "Lunch and breakfast");
+    public void testGet() {
+// генерю тут данные чтобы не руками
+        BookingRequest request = BookingDataGenerator.generateBookingData();
 
 // Выполняю POST чтобы данные для GET были чистыми
         BookingIdResponse postResponse = bookingApi.createBooking(request);

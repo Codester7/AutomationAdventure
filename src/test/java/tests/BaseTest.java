@@ -1,6 +1,8 @@
 package tests;
 
 import apimethods.BookingApi;
+import io.qameta.allure.Step;
+import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.filter.log.LogDetail;
 import io.restassured.http.ContentType;
@@ -22,14 +24,21 @@ public class BaseTest {
 
     @BeforeClass
     public void SetUp() {
+        AllureRestAssured allureFilter = new AllureRestAssured()
+                .setRequestTemplate("http-request.ftl")
+                .setResponseTemplate("http-response.ftl")
+                .setRequestAttachmentName("Request")
+                .setResponseAttachmentName("Response");
+
         requestSpecification = new RequestSpecBuilder()
                 .setBaseUri("https://restful-booker.herokuapp.com")
                 .setContentType(ContentType.JSON)
+                .addFilter(allureFilter)
                 .log(LogDetail.ALL)
                 .build();
         bookingApi = new BookingApi(requestSpecification);
     }
-
+    @Step ("Получение токена авторизации")
     static String getBaseAuth() {
         if (token == null) {
             AuthRequest authRequest = new AuthRequest("admin", "password123");
@@ -49,6 +58,7 @@ public class BaseTest {
     }
 
     @AfterMethod
+    @Step ("Удаление созданного бронирования")
     public void cleanTestDatabyId(){
         if(bookingId != null){
             bookingApi.deleteBooking(getBaseAuth(), bookingId);

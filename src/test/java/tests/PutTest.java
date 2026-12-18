@@ -12,7 +12,7 @@ import static io.restassured.RestAssured.given;
 
 public class PutTest extends BaseTest {
 
-    @Test(description = "Тест PUT запроса")
+    @Test(description = "Тест успешного PUT запроса")
     public void TestPut() {
         BookingDateRequest postDateRequest = new BookingDateRequest("2026-05-01", "2026-05-10");
         BookingRequest postRequest = new BookingRequest("Walter", "White", 150, true, postDateRequest, "Lunch and breakfast");
