@@ -1,6 +1,5 @@
 package tests;
 
-import apimethods.BookingApi;
 import models.booking.request.BookingDateRequest;
 import models.booking.request.BookingRequest;
 import models.booking.response.BookingIdResponse;
@@ -13,7 +12,7 @@ import static io.restassured.RestAssured.given;
 public class PutTest extends BaseTest {
 
     @Test(description = "Тест успешного PUT запроса")
-    public void TestPut() {
+    public void testPut() {
         BookingDateRequest postDateRequest = new BookingDateRequest("2026-05-01", "2026-05-10");
         BookingRequest postRequest = new BookingRequest("Walter", "White", 150, true, postDateRequest, "Lunch and breakfast");
 

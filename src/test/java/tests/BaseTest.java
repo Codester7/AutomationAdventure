@@ -11,7 +11,7 @@ import models.booking.request.AuthRequest;
 import models.booking.response.AuthResponse;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
-import org.testng.annotations.BeforeMethod;
+
 
 import static io.restassured.RestAssured.given;
 
@@ -23,7 +23,7 @@ public class BaseTest {
     protected Integer bookingId;
 
     @BeforeClass
-    public void SetUp() {
+    public void setUp() {
         AllureRestAssured allureFilter = new AllureRestAssured()
                 .setRequestTemplate("http-request.ftl")
                 .setResponseTemplate("http-response.ftl")
